@@ -47,6 +47,15 @@
 
         }
 
+        if(!filter_var($correo, FILTER_VALIDATE_EMAIL)) {
+
+            throw new Exception("Formato de correo electrónico inválido.");
+
+        }
+
+        //regenerar id de sesion tras login
+        session_regenerate_id(true);
+
         //una vez saneado y comprobado guardamos en la sesión y la cookie
         $_SESSION['usuario'] = $usuario;
         $_SESSION['contrasenya'] = $contrasenya;
